@@ -1,26 +1,32 @@
 Introduction
 
-* [About 4GP](about)
+* [Introduction](introduction)
 
-* [Code structure](code_structure)
+Synthesising spectra
 
-* [Data formats](data_formats)
+* [Using Turbospectrum](turbospec)
 
-Installation
+Importing spectra
 
-* [Dependencies](dependencies)
+* [Importing spectra](importing)
 
-* [Installing 4GP](installing_4gp)
+Manipulating spectra
 
-* [Tools which 4GP wraps](tools_wrapped)
+* [Running 4FS](running_4fs)
 
-* [The spectrum browser](spectrum_browser)
+* [Noise injection](noise)
 
-Testing your installation
+* [Continuum normalisation](cn)
 
-* [Unit tests](unit_tests)
+* [Reddening](reddening)
 
-Using 4GP
+* [Contamination](contamination)
 
-* [Using 4GP](using_4gp)
+Running the Cannon
+
+* [Running the Cannon](cannon)
+
+Data visualisation
+
+* [Data visualisation](visualisation)
 
