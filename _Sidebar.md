@@ -1,6 +1,6 @@
 Introduction
 
-* [Introduction](introduction)
+* [Introduction](Home)
 
 Synthesising spectra
 
