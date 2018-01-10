@@ -13,13 +13,9 @@ Importing spectra
 Manipulating spectra
 
 * [Running 4FS](running_4fs)
-
 * [Noise injection](noise)
-
 * [Continuum normalisation](cn)
-
 * [Reddening](reddening)
-
 * [Contamination](contamination)
 
 Running the Cannon
