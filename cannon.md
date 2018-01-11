@@ -1,2 +1,36 @@
 # Using 4GP to run the Cannon
 
+The script we use for running the Cannon within the 4GP framework is `test_cannon_degraded_spec/cannon_test.py`.
+
+Although it is relatively simple to write your own script which calls the `fourgp_cannon` module, the script we provide is already very flexible and probably does what you need.
+
+The command line options that you can pass to this script are listed below. If you'd like to see some examples of how to call it, then
+the script `examples.sh` lists the shell commands we use to run most of the tests we've ever done.
+
+* **--test** -- The name of the library of spectra to test the trained Cannon on. 4GP will expect to find the library in the path `4most-4gp-scripts/workspace` in the subdirectory with the specified name. Optionally you can place square brackets after the name of the library and supply a comma-separated list of metadata constraints, e.g.: `my_library[Teff>6000]`.
+
+* **--train** -- The name of the library of labelled spectra to train the Cannon on. As above, 4GP will expect to find the library in the path `4most-4gp-scripts/workspace` in the subdirectory with the specified name. Metadata constraints are allowed here also.
+
+* **--labels** -- List of the metadata labels the Cannon is to estimate.
+
+* **--description** -- Supply a short string describing what test you are running. This can be anything you like, but it gets copied into the output file for tagging purposes.
+
+* **--censor** -- Optionally supply the filename of a line list, in which case the Cannon only looks at narrow windows of the spectra around the lines of the elements whose abundances it is trying to estimate. The recommended value of this is `line_list_filter_2016MNRAS.461.2174R.txt`.
+
+* **--output-file** -- The filename to write output data files to. In practice, two data files are produced: a JSON file listing the parameters derived for each star, and a `cannon` file which contains the trained Cannon's internal state which can be subsequently reloaded.
+
+* **--reload-cannon** -- Use this option to skip the training step, and reload a Cannon that we've previously trained (which can save time). Note that you **must** also set the `--train` command line argument to the **identical** library you originally trained on. If in doubt, don't use this option.
+
+* **--assume-scaled-solar** -- If specified, we assume scaled solar abundances for any elements which don't have abundances individually specified. Useful for working with incomplete data sets. **Not recommended**
+
+* **--no-assume-scaled-solar** -- If specified, we do not assume scaled solar abundances; throw an error if training set is has missing labels. **Recommended**
+
+* **--multithread** -- Use multiple thread to speed Cannon up. **Recommended**
+
+* **--nothread** -- Do not use multiple threads - use only one CPU core. **Not recommended** except on weird computers.
+
+* **--interpolate** -- Allow the test and training spectra to be specified on different wavelength rasters, and interpolate the test spectra on the training spectra's wavelength raster. **Not recommended** unless you know what you're doing.
+
+* **--nointerpolate** -- Insist that the training and test spectra must be specified on a common raster of wavelengths. Do not interpolate the test spectra onto a different raster. **Recommended**
+
+* **--tolerance** -- A parameter which is passed to the scipy optimisation routines as `xtol` to determine whether they have converged. Do not change this unless you know what you're doing.
