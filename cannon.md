@@ -34,3 +34,41 @@ the script `examples.sh` lists the shell commands we use to run most of the test
 * **--nointerpolate** -- Insist that the training and test spectra must be specified on a common raster of wavelengths. Do not interpolate the test spectra onto a different raster. **Recommended**
 
 * **--tolerance** -- A parameter which is passed to the scipy optimisation routines as `xtol` to determine whether they have converged. Do not change this unless you know what you're doing.
+
+## Interpreting the output
+
+The easiest way to visualise the output from `test_cannon_degraded_spec/cannon_test.py` is to use the [visualisation](visualisation.md) scripts.
+
+If you want to analyse if yourself, you will need to load the JSON data file into a tool of your choice. JSON is a widely used data serialisation format which many programming languages support, including python's `json` module.
+
+The JSON data structure has the following elements:
+
+* **train_library** -- The name of the training library used. Identical to the --train command line argument you passed to the script.
+
+* **test_library** -- The name of the test library used. Identical to the --test command line argument you passed to the script.
+
+* **tolerance** -- The fitting tolerance used. Identical to the --tolerance command line argument you passed to the script.
+
+* **description** -- A description of the test you were running. Identical to the --description command line argument you passed to the script.
+
+* **assume_scaled_solar** -- A flag indicating whether the --assume-scaled-solar command line argument was used.
+
+* **line_list** -- A copy of whatever you passed as the --line-list command line argument.
+
+* **start_time** -- The unix time at which the Cannon started the training step.
+
+* **end_time** -- The unix time at which both the training and test steps were completed.
+
+* **training_time** -- The number of seconds taken to train the Cannon.
+
+* **labels** -- A list of the labels that the Cannon was asked to fit.
+
+* **wavelength_raster** -- A list of all the wavelengths in the training spectra.
+
+* **censoring_mask** -- A dictionary of the masks used for each label if censoring if enabled.
+
+* **stars** -- A list of dictionaries containing the results for each star. For each star, labels such
+as `[Fe/H]` contain the Cannon's estimated values of each label. Labels such as `target_[Fe/H]` contain
+the values of each label as found in the metadata associated with each test object, if it exists.
+The metadata fields `Starname` and `SNR` are preserved in the output to enable you to work out
+which star is which.
