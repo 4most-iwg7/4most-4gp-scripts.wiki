@@ -1,2 +1,34 @@
 # Using 4GP to run 4FS
 
+The script `degrade_spectra/degrade_library_with_4fs.py` is used to degrade spectra with 4FS.
+The shell script `examples_4fs.sh` includes some examples of how to use it. For example:
+
+```aidl
+python degrade_library_with_4fs.py --input-library turbospec_ahm2017_sample \
+                                   --output-library-lrs 4fs_ahm2017_sample_lrs \
+                                   --output-library-hrs 4fs_ahm2017_sample_hrs
+```
+
+Use the `--snr-list` command line argument to specify a comma-separated list of the SNRs you wish to apply to each star. The default list is
+`10,20,50,80,100,130,180,250,5000`. This produces nine copies of the spectrum for each star, one at each SNR.
+
+### Advanced settings
+
+You can also set your own definitions of SNR. For example, this command creates different definitions of SNR
+for every wavelength arm in LRS and HRS (there are three arms in each, so six definitions in total). This
+command will then observe each star to the same nominal SNR in each wavelength arm (which is not at all how 4MOST will
+observe, but demonstrates the flexibility that is available).
+
+```aidl
+python degrade_library_with_4fs.py --input-library turbospec_apokasc \
+                                   --output-library-lrs 4fs_apokasc_lrs_snrperband \
+                                   --output-library-hrs 4fs_apokasc_hrs_snrperband \
+                                   --snr-definition "BH,4130,4150" \
+                                   --snr-definition "GH,5435,5455" \
+                                   --snr-definition "RH,6435,6455" \
+                                   --snr-definition "BL,4503,4523" \
+                                   --snr-definition "GL,6170,6190" \
+                                   --snr-definition "RL,8255,8275" \
+                                   --snr-definitions-lrs "RL,GL,BL" \
+                                   --snr-definitions-hrs "RH,GH,BH"
+```
