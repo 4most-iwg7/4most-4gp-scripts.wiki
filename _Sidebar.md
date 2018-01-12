@@ -1,6 +1,7 @@
 Introduction
 
 * [Introduction](Home)
+* [Training and test spectra](spectra)
 
 Synthesising spectra
 
