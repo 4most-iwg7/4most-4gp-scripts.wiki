@@ -2,6 +2,7 @@ Introduction
 
 * [Introduction](Home)
 * [Training and test spectra](spectra)
+* [Code layout](structure.md)
 
 Synthesising spectra
 

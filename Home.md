@@ -1,36 +1,53 @@
 # Introduction to 4most-4gp-scripts
 
-The python scripts in this repository demonstrate how to use the modules provided by
-[4most-4gp](https://github.com/dcf21/4most-4gp).
+The python scripts in this repository can be used to manipulate spectra in various ways, including running
+all of the 4MOST IWG7 tests. These scripts depend on the libraries in the
+[4most-4gp](https://github.com/dcf21/4most-4gp)
+repository, which you must install first.
 
-To see how to do a particular task, select the relevant page of this Wiki from the sidebar on the right hand side.
+If you want to create your own tests, you can find pages in the sidebar on the right which explain how to do
+various tasks. You may also want to read about the 
+[code layout](structure.md)
+within this repository.
 
-The code within the git repository are arranged as follows:
+The rest of this page explains how to get started reproducing Dominic Ford's 4MOST IWG7 tests.
 
-`degrade_spectra` -- Functions for taking high-resolution synthetic spectra, and making mock 4MOST observations from them. This is conventionally done using 4FS, which contains the best description of 4MOST's instrumental characteristics. However, there are also functions for adding simple Gaussian noise, etc.
+Firstly, you need some spectra to work with.
 
-`docs` -- Reports that IWG7 have published on the development of 4GP.
+Create a directory called `workspace` inside the `4most-4gp-scripts` directory. This is the default location where
+scripts will expect to find spectra. You can change this if you really want to, but you'll have to pass a
+command line argument to every script telling it your alternative location for your spectra.
 
-`do_everything.sh` -- This is a shell script that contains lots of commands IWG7 have used to do tests. If you're wondering what command line arguments to pass to a script, this may provide you with some inspiration...
+Next, download our standard libraries of spectra, as [described here](spectra.md). You should expand these archives
+into the `workspace` directory.
 
-`export_spectra` -- Turn a 4GP spectrum library into a bunch of ASCII files with one spectrum tabulated in each file. Useful for exporting spectra for analysis in other tools.
+To run the Cannon on these spectra, you should do the following:
 
-`import_grids` -- A pair of tools for importing spectra from FITS files that IWG7 have wanted to import. In practice, you'll need to modify these scripts to read data from whatever data format you need, but the scripts should demonstrate how to import the spectra into 4GP.
+```
+cd 4most-4gp-scripts/test_cannon_degraded_spec
+ 
+mkdir -p ../output_data/cannon
+ 
+python2.7 cannon_test.py --train "4fs_ahm2017_sample_hrs[SNR=250,continuum_normalised=1]" \
+                         --test "4fs_ahm2017_perturbed_hrs[continuum_normalised=1]" \
+                         --censor "line_list_filter_2016MNRAS.461.2174R.txt" \
+                         --description "4MOST HRS (censored) - 10 labels - Train on GES UVES AHM2017. Test on perturbed version." \
+                         --labels "Teff,logg,[Fe/H],[Ca/H],[Mg/H],[Ti/H],[Si/H],[Na/H],[Ni/H],[Cr/H]" \
+                         --assume-scaled-solar \
+                         --output-file "../output_data/cannon/cannon_ahm2017_perturbed_censored_hrs_10label"
+                         
+python2.7 cannon_test.py --train "4fs_ahm2017_sample_lrs[SNR=250,continuum_normalised=1]" \
+                         --test "4fs_ahm2017_perturbed_lrs[continuum_normalised=1]" \
+                         --censor "line_list_filter_2016MNRAS.461.2174R.txt" \
+                         --description "4MOST LRS (censored) - 10 labels - Train on GES UVES AHM2017. Test on perturbed version." \
+                         --labels "Teff,logg,[Fe/H],[Ca/H],[Mg/H],[Ti/H],[Si/H],[Na/H],[Ni/H],[Cr/H]" \
+                         --assume-scaled-solar \
+                         --output-file "../output_data/cannon/cannon_ahm2017_perturbed_censored_lrs_10label"
+```
 
-`lunarc` -- This is a bunch of scripts for running 4GP on our local supercomputer in Lund. It's probably unlikely to be very useful to you.
+The output will get put in the `output_data/cannon` directory. The file `cannon_ahm2017_perturbed_censored_hrs_10label.json`
+will contain the results of testing the Cannon. The file `cannon_ahm2017_perturbed_censored_hrs_10label.cannon` is a binary
+file which contains the internal state of the trained Cannon.
 
-`output_data`, `output_plots` -- These directories are the default location where we store scientific results and plots as they get created. Note that spectrum libraries themselves go in `workspace`.
 
-`rearrange_libraries` -- The script in here is used to move spectra between spectrum libraries, or to contaminate spectra with a small fraction of light from another spectrum. Use this tool, for example, to extract a subsample of the spectra in one library, and export them into a new library. Or to merge the contents of two libraries into one.
-
-`synthesize_grids` -- The scripts in here synthesise spectra using Turbospectrum.
-
-`test_cannon_degraded_spec` -- Run the Cannon on a library of training objects, and a library of test objects.
-
-`test_rv_determination` -- Test our very experimental RV determination code. Here be dragons. You probably don't want to try this.
-
-`update_everything.sh` -- A helpful code for quickly installing all the 4GP python modules into a python virtual environment
-
-`visualisation` -- Scripts for producing scientific plots of the output of the scripts above.
-
-`workspace` -- This is the directory where all our spectrum libraries get stored by default.
+To plot your results, [see here](visualisation.md).

@@ -8,4 +8,13 @@ The spectrum libraries marked as **sample** are used as training sets, and the l
 
 Note that some of these files are quite large.
 
-The full test set includes spectra at nine different signal-to-noise ratios, and expands to 70 GB of data. A smaller version of this test set is also available, containing only spectra with SNR/pixel = 50. This expands to 7.7 GB of data.
+You will definitely need the file [4fs_ahm2017_sample_250only.tar.gz](http://www.astro.lu.se/~ross/4GP/4fs_ahm2017_sample_250only.tar.gz)
+which contains our standard training set of stars.
+
+The set of test stars is available in two versions. The smaller version
+[4fs_ahm2017_perturbed_50only.tar.gz](http://www.astro.lu.se/~ross/4GP/4fs_ahm2017_perturbed_50only.tar.gz)
+contains only spectra with SNR/pixel = 50. This expands to 7.7 GB of data.
+
+The full test set includes spectra at nine different signal-to-noise ratios, and expands to 70 GB of data.
+It is available here:
+[4fs_ahm2017_perturbed.tar.gz](http://www.astro.lu.se/~ross/4GP/4fs_ahm2017_perturbed.tar.gz)
