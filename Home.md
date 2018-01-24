@@ -7,7 +7,7 @@ repository, which you must install first.
 
 If you want to create your own tests, you can find pages in the sidebar on the right which explain how to do
 various tasks. You may also want to read about the 
-[code layout](structure.md)
+[code layout](structure)
 within this repository.
 
 The rest of this page explains how to get started reproducing Dominic Ford's 4MOST IWG7 tests.
@@ -18,7 +18,7 @@ Create a directory called `workspace` inside the `4most-4gp-scripts` directory. 
 scripts will expect to find spectra. You can change this if you really want to, but you'll have to pass a
 command line argument to every script telling it your alternative location for your spectra.
 
-Next, download our standard libraries of spectra, as [described here](spectra.md). You should expand these archives
+Next, download our standard libraries of spectra, as [described here](spectra). You should expand these archives
 into the `workspace` directory.
 
 To run the Cannon on these spectra, you should do the following:
@@ -50,4 +50,4 @@ will contain the results of testing the Cannon. The file `cannon_ahm2017_perturb
 file which contains the internal state of the trained Cannon.
 
 
-To plot your results, [see here](visualisation.md).
+To plot your results, [see here](visualisation).
