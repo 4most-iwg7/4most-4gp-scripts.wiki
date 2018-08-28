@@ -1,6 +1,7 @@
 # Importing spectra into 4GP
 
-The python scripts in the `import_grids` directory demonstrate how we import spectra in other data formats into 4GP.
+The scripts in the `src/scripts/import_grids` directory demonstrate how we import spectra from other data
+formats into 4GP.
 
 In practice you will need to modify these scripts for your own needs, since you'll need to add some code to read the spectra from whatever data file you currently have them in.
 
