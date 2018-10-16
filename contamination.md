@@ -65,8 +65,8 @@ list the complete set of options that this script takes:
 spectrum library:
 
 ```
-python2.7 rearrange.py --input-library 4fs_galah_lrs[SNR=50] \
-                       --output-library 4fs_galah_lrs_50only
+python3 rearrange.py --input-library 4fs_galah_lrs[SNR=50] \
+                     --output-library 4fs_galah_lrs_50only
 ```
 
 2. This example randomly splits the stars in a spectrum library into two smaller spectrum libraries, with 75% of the
@@ -75,10 +75,10 @@ example, the script will intelligently ensure that all of the versions of each s
 destination library:
 
 ```
-python2.7 rearrange.py --input-library 4fs_demo_stars_lrs[SNR=100] \
-                       --output-library tmp_sample_A_lrs \
-                       --output-library tmp_sample_B_lrs \
-                       --output-fraction 0.75 --output-fraction 0.25
+python3 rearrange.py --input-library 4fs_demo_stars_lrs[SNR=100] \
+                     --output-library tmp_sample_A_lrs \
+                     --output-library tmp_sample_B_lrs \
+                     --output-fraction 0.75 --output-fraction 0.25
 
 ```
 
@@ -86,10 +86,10 @@ python2.7 rearrange.py --input-library 4fs_demo_stars_lrs[SNR=100] \
 upon the spectrum library `demo_stars` having a spectrum with the metadata field `Starname` set to `Sun`.
 
 ```
-python2.7 rearrange.py --input-library 4fs_ahm2017_sample_lrs \
-                       --contamination-library demo_stars[Starname=Sun] \
-                       --contamination-fraction 0.1 \
-                       --output-library contaminated_lrs
+python3 rearrange.py --input-library 4fs_ahm2017_sample_lrs \
+                     --contamination-library demo_stars[Starname=Sun] \
+                     --contamination-fraction 0.1 \
+                     --output-library contaminated_lrs
 ```
 
 4. The following example combines these various functionalities. It takes all the stars with SNR/pixel=100, and
@@ -97,10 +97,10 @@ randomly puts 25% of them in one output library, and 75% in another. It also rep
 with a solar spectrum.
 
 ```
-python2.7 rearrange.py --input-library 4fs_ahm2017_sample_lrs[SNR=100] \
-                       --contamination-library demo_stars[Starname=Sun] \
-                       --contamination-fraction 0.1 \
-                       --output-library tmp_ges_dwarf_A_lrs \
-                       --output-library tmp_ges_dwarf_B_lrs \
-                       --output-fraction 0.25 --output-fraction 0.75
+python3 rearrange.py --input-library 4fs_ahm2017_sample_lrs[SNR=100] \
+                     --contamination-library demo_stars[Starname=Sun] \
+                     --contamination-fraction 0.1 \
+                     --output-library tmp_ges_dwarf_A_lrs \
+                     --output-library tmp_ges_dwarf_B_lrs \
+                     --output-fraction 0.25 --output-fraction 0.75
 ```
