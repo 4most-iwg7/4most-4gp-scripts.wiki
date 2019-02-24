@@ -1,8 +1,13 @@
 Introduction
 
 * [Introduction](Home)
-* [Training and test spectra](spectra)
+* [Installation](installation)
 * [Code layout](structure)
+* [Example usage](example)
+
+Standard 4MOST test spectra
+
+* [Training and test spectra](spectra)
 
 Synthesising spectra
 

@@ -1,53 +1,50 @@
-# Introduction to 4most-4gp-scripts
+# About 4GP
 
-The python scripts in this repository can be used to manipulate spectra in various ways, including running
-all of the 4MOST IWG7 tests. These scripts depend on the libraries in the
-[4most-4gp](https://github.com/dcf21/4most-4gp)
-repository, which you must install first.
+4GP is the Galactic pipeline for the 4MOST multi-object
+spectrograph, developed by Infrastructure Working Group 7 (IWG7).
 
-If you want to create your own tests, you can find pages in the sidebar on the right which explain how to do
-various tasks. You may also want to read about the 
-[code layout](structure)
-within this repository.
+The pipeline comprises a collection of Python modules which use a common
+data format to store and manipulate spectra and their associated metadata. It
+makes it easy to pass spectra between a range of spectral synthesis, processing and
+analysis tools including Turbospectrum, the 4MOST Facility Simulator (4FS),
+and abundance analysis codes such as the Cannon, without the need for manual data format conversion.
 
-The rest of this page explains how to get started reproducing Dominic Ford's 4MOST IWG7 tests.
+It includes
+the ability to store spectra in libraries and search for them by arbitrary
+metadata constraints, making it easy to create new tests on subgroups of stars
+filtered from larger samples.
 
-Firstly, you need some spectra to work with.
+In addition, 4GP includes a simple web interface which allows the contents of spectrum libraries
+to be searched and viewed quickly for diagnostic purposes.
 
-Create a directory called `workspace` inside the `4most-4gp-scripts` directory. This is the default location where
-scripts will expect to find spectra. You can change this if you really want to, but you'll have to pass a `--workspace`
-command line argument to every script telling it your alternative location for your spectra.
+### Code structure
 
-Next, download our standard libraries of spectra, as [described here](spectra). You should expand these archives
-into the `workspace` directory.
+The 4GP framework is available in two repositories on GitHub, and these Wiki pages provide
+step-by-step installation instructions. The first repository contains the
+Python modules which provide programmatic interfaces for creating and
+manipulating libraries of spectra. It includes wrappers for passing them to
+various analysis tools:
 
-To run the Cannon on these spectra, you should do the following:
+<https://github.com/dcf21/4most-4gp>
 
-```
-cd 4most-4gp-scripts/src/scripts/test_cannon
- 
-mkdir -p ../../../output_data/cannon
+The second repository contains python scripts which utilise these modules to
+create command-line tools for
+synthesising spectra, manipulating them, and then testing abundance analysis codes such as the
+Cannon and the Payne on them:
 
-python3 cannon_test.py --train "galah_training_sample_4fs_hrs[SNR=250]" \
-                       --test "galah_test_sample_4fs_hrs" \
-                       --description "4MOST HRS - 10 labels - Train on 0.25 GALAH. Test on 0.75 GALAH." \
-                       --labels "Teff,logg,[Fe/H],[Ca/H],[Mg/H],[Ti/H],[Si/H],[Na/H],[Ni/H],[Cr/H]" \
-                       --assume-scaled-solar \
-                       --output-file "../../../output_data/cannon/cannon_galah_hrs_10label"
-python3 cannon_test.py --train "galah_training_sample_4fs_lrs[SNR=250]" \
-                       --test "galah_test_sample_4fs_lrs" \
-                       --description "4MOST LRS - 10 labels - Train on 0.25 GALAH. Test on 0.75 GALAH." \
-                       --labels "Teff,logg,[Fe/H],[Ca/H],[Mg/H],[Ti/H],[Si/H],[Na/H],[Ni/H],[Cr/H]" \
-                       --assume-scaled-solar \
-                       --output-file "../../../output_data/cannon/cannon_galah_lrs_10label"
+<https://github.com/dcf21/4most-4gp-scripts>
 
-```
+### Getting started
 
-The output will get put in the `output_data/cannon` directory. The file `cannon_galah_hrs_10label.full.json.gz` will
-contain the results of testing the Cannon, in gzipped JSON format. The file
-`cannon_galah_hrs_10label.summary.json.gz` contains a subset of the information in the larger JSON file, describing
-the parameters used in the run, but without the large table of results. The file `cannon_galah_hrs_10label.cannon`
-is a binary file which contains the internal state of the trained Cannon.
+This code is under active development, but stable releases are periodically
+made.
 
+Visiting the GitHub URLs above will present you with the `master` branch of our
+code, which should always correspond to the latest stable release. If you click
+on the "branches" dropdown menu, you can select a different version of the code
+to download.
 
-To plot your results, [see here](visualisation).
+Stable releases are given date stamps, for example, `release-2019-03-01-1`. The
+master branch points to the most recent release. The `dev` branch may contain experimental code
+and should be used with extreme caution.
+

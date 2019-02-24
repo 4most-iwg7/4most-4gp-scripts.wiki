@@ -6,7 +6,7 @@ You can download the training and test sets of spectra that we have used for IWG
 
 The spectrum libraries available are as follows:
 
-#### Training spectra
+### Training spectra
 
 The spectrum libraries below contain the training sample of 3,052 spectra, which are a randomly selected 25% of the GALAH DR2 training set.
 
@@ -16,7 +16,7 @@ The spectrum libraries below contain the training sample of 3,052 spectra, which
 
 * **galah_training_sample_turbospec.tar.gz** - The high-resolution synthetic spectra, created using Turbospectrum, from which the libraries above were generated.
 
-#### Test spectra
+### Test spectra
 
 The spectrum libraries below contain the training sample of 9,574 spectra, which are a randomly selected 75% of the GALAH DR2 training set.
 
@@ -30,7 +30,7 @@ The spectrum libraries below contain the training sample of 9,574 spectra, which
 
 * **galah_test_sample_turbospec.tar.gz** - The high-resolution synthetic spectra, created using Turbospectrum, from which the libraries above were generated.
 
-#### PEPSI test spectra
+### PEPSI test spectra
 
 The following spectrum libraries contain the PEPSI observations of the Gaia benchmark stars, used as alternative test objects.
 
