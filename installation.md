@@ -8,7 +8,7 @@ repository. If you have not already done this, you should read the associated
 Once you have done this, you should check out the contents of this repository using the command:
 
 ```bash
-git clone https://github.com/dcf21/4most-4gp-scripts.git
+git clone https://github.com/4most-iwg7/4most-4gp-scripts.git
 ```
 
 ### Installation paths
